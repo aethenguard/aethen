@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#020203">
+<title>Aethen dashboard</title>
+<link rel="icon" href="/app/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/app/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/app/app.css">
+</head>
+<body class="dash">
+<div class="scene sky" aria-hidden="true"><div class="stars"></div><div class="stars far"></div><div class="shoot"></div><div class="shoot s2"></div><div class="shoot s3"></div><div class="shoot s4"></div></div>
+<header class="bar">
+  <div class="brand-row">
+    <a class="brand" href="/" id="brand"><img src="/app/logo.svg" alt=""><span>Aethen</span></a>
+    <span class="token-chip" title="Token ticker, revealed when the CA is posted"><span class="ticker hush" data-ticker>$****</span></span>
+  </div>
+  <nav class="tabs" aria-label="Dashboard">
+    <a href="#/engine">Engine</a>
+    <a href="#/">Receipts</a>
+    <a href="#/approvals">Approvals <b id="pendingBadge" hidden></b></a>
+    <a href="#/seals">Seals</a>
+    <a href="#/ledger">Payments</a>
+    <a href="#/vendors">Vendors</a>
+    <a href="#/policy">Policy</a>
+    <a href="#/passkey">Team</a>
+  </nav>
+  <div class="nav-end" id="navEnd"><a class="quiet" href="/">Home</a>
+    <div class="wallet">
+      <button class="btn dark sm wallet-btn" id="walletBtn" type="button" aria-haspopup="true" aria-expanded="false"><span class="wdot" aria-hidden="true"></span><span id="walletText">Connect wallet</span></button>
+      <div class="wallet-menu" id="walletMenu" hidden>
+        <p id="walletInfo"></p>
+        <button type="button" id="walletCopy">Copy address</button>
+        <button type="button" id="walletOff">Disconnect</button>
+      </div>
+    </div>
+  </div>
+</header>
+<div class="warn" id="backupWarn" hidden><b>Backup:</b> <span id="backupWarnText"></span> <a href="#/engine/backup">Details</a></div>
+<div class="warn" id="originWarn" hidden>Passkeys only work on <a id="originLink" href="#">the workspace address</a>. Open the dashboard there to approve.</div>
+<main id="view" tabindex="-1"></main>
+<footer class="site-foot app-foot">
+  <div class="cols">
+    <div class="about">
+      <a class="brand" href="/" style="text-decoration:none"><img src="/app/logo.svg" alt=""><span>Aethen</span></a>
+      <p>The guard and black box for AI agents that pay. Protection before money moves, proof after.</p>
+      <div class="foot-social"><button class="nav-ca soon" id="footCa" type="button" title="Contract address: soon"><b>CA</b><span id="footCaText">Soon</span></button><a class="nav-x soon" id="footX" target="_blank" rel="noopener noreferrer" aria-label="Aethen on X: soon" title="X: soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-6.4L6.4 22H3.3l7.3-8.3L2.9 2h6.4l4.4 5.8L18.9 2Zm-1.1 18.1h1.7L8.3 3.8H6.5l11.3 16.3Z"/></svg></a></div>
+    </div>
+    <div><h4>Activity</h4><ul><li><a href="#/">Receipts</a></li><li><a href="#/approvals">Approvals</a></li><li><a href="#/ledger">Payments</a></li><li><a href="#/seals">Seals</a></li></ul></div>
+    <div><h4>Control</h4><ul><li><a href="#/policy">Policy</a></li><li><a href="#/vendors">Vendors</a></li><li><a href="#/passkey">Team &amp; passkeys</a></li><li><a href="#/engine">Go-live check</a></li></ul></div>
+    <div><h4>Aethen</h4><ul><li><a href="/">Home</a></li><li><a href="/features">Features</a></li><li><a href="/how">How it works</a></li><li><a href="#/engine">The engine</a></li></ul></div>
+  </div>
+  <div class="bottom"><span>&copy; 2026 Aethen Guard · live seals anchored on Robinhood Chain, SealAnchor <a class="mono" href="https://robinhoodchain.blockscout.com/address/0x3d786c91b2a6317ec58536bca299d54e2d3c04ca" target="_blank" rel="noopener noreferrer">0x3d78…04ca</a> · <a href="/api/proof">proof</a></span><a href="#" id="toTop">Back to top &uarr;</a></div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="/app/wallet.js"></script>
+<script src="/app/app.js" type="module"></script>
+</body>
+</html>

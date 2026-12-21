@@ -1,0 +1,14 @@
+# Caddy gets a certificate for AETHEN_DOMAIN from Let's Encrypt and renews it; HTTP redirects to HTTPS.
+{$AETHEN_DOMAIN} {
+	encode zstd gzip
+	# Aethen sets its own security headers (CSP, HSTS, frame-ancestors); Caddy only adds what is missing.
+	header -Server
+	# Request bodies are bounded in Aethen too; this stops oversized uploads at the edge.
+	request_body {
+		max_size 8MB
+	}
+	reverse_proxy aethen:5940 {
+		# Aethen reads the client from the last X-Forwarded-For entry, which Caddy writes.
+		header_up X-Forwarded-For {remote_host}
+	}
+}

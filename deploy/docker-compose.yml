@@ -1,0 +1,55 @@
+# Aethen behind Caddy, which gets and renews the HTTPS certificate by itself.
+#   1. Point a DNS A/AAAA record (e.g. aethen.example.com) at this server; open ports 80 and 443.
+#   2. cp deploy/.env.production.example deploy/.env.production and fill it in (GO-LIVE.md, "Fastest path");
+#      fresh secrets: node src/gen-secrets.ts. Then: echo AETHEN_DOMAIN=aethen.example.com > deploy/.env
+#   3. docker compose -f deploy/docker-compose.yml up -d --build
+#   4. docker compose -f deploy/docker-compose.yml logs aethen   (the one-time setup code is printed there)
+#   5. docker compose -f deploy/docker-compose.yml exec aethen node src/cli.ts preflight
+# Aethen itself is never published to the internet: only Caddy is, and Caddy forwards to it.
+name: aethen
+
+services:
+  aethen:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    env_file: .env.production
+    environment:
+      HOST: 0.0.0.0
+      PORT: "5940"
+      AETHEN_DATA: /data
+      AETHEN_BACKUP_DIR: /backups
+      # Only Caddy can reach Aethen, so the address Caddy forwards is the real client.
+      AETHEN_TRUST_PROXY: "1"
+    volumes:
+      - aethen-data:/data
+      # Put backups on another disk or a mounted bucket: change the left side to a host path.
+      - aethen-backups:/backups
+    expose:
+      - "5940"
+    stop_grace_period: 30s
+    logging:
+      driver: json-file
+      options: { max-size: "20m", max-file: "5" }
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    depends_on: [aethen]
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      AETHEN_DOMAIN: ${AETHEN_DOMAIN:?put AETHEN_DOMAIN=aethen.example.com in deploy/.env}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+
+volumes:
+  aethen-data:
+  aethen-backups:
+  caddy-data:
+  caddy-config:

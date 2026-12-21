@@ -1,0 +1,20 @@
+{
+  "network": "Robinhood Chain mainnet",
+  "chain_id": 4663,
+  "rpc": "https://rpc.mainnet.chain.robinhood.com",
+  "explorer": "https://robinhoodchain.blockscout.com",
+  "contracts": {
+    "SealAnchor": {
+      "address": "0x3d786c91b2a6317ec58536bca299d54e2d3c04ca",
+      "source": "contracts/contracts/SealAnchor.sol",
+      "compiler": "solc 0.8.24+commit.e11b9ed9, optimizer on, 200 runs, evm paris",
+      "deployed": "2026-12-21",
+      "url": "https://robinhoodchain.blockscout.com/address/0x3d786c91b2a6317ec58536bca299d54e2d3c04ca"
+    }
+  },
+  "workspace_id": "0x37a8eec1ce19687d132fe29051dca629d164e2c4958ba141d5f4133a33f0688f",
+  "workspace_owner": "0x0096AC8A5e1931cbABB804cd23b2D75829Df051B",
+  "sealer": "0x204bD9888f0bCf3be5b9B68eba6Da6901d4dbF87",
+  "first_anchor_tx": "https://robinhoodchain.blockscout.com/tx/0x9980d689e39c855e8361793616f222c368c4ebb59aa6d27f80dd5c5814315274",
+  "live_proof": "https://aethen.xyz/api/proof"
+}

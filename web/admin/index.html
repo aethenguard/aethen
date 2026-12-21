@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#020203">
+<meta name="robots" content="noindex">
+<title>Aethen admin</title>
+<link rel="icon" href="/app/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/app/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/app/app.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="/"><img src="/app/logo.svg" alt=""><span>Aethen</span></a>
+  <span></span>
+  <div class="nav-end"><a class="quiet" href="/">Home</a><a class="btn dark sm" href="/app/">Dashboard</a></div>
+</header>
+
+<main class="admin">
+  <span class="eyebrow">Admin</span>
+  <h1>Site links</h1>
+  <p class="lede">These show on the landing page: the CA in the hero and the top bar, X and GitHub in the top bar and the footer. Leave a field empty to hide it.</p>
+
+  <div class="card admin-gate" id="gate">
+    <p>This page opens for the admin wallet only. Connect it in OKX Wallet and sign the message: it sends no transaction and costs no gas.</p>
+    <div class="row">
+      <button class="btn" type="button" id="connect">Connect OKX Wallet</button>
+      <span class="admin-msg" id="gateMsg" role="status"></span>
+    </div>
+  </div>
+
+  <p class="admin-note admin-who" id="who" hidden>Signed in as <code id="whoAddr"></code> <button class="btn ghost sm" type="button" id="logout">Sign out</button></p>
+
+  <form class="card admin-form" id="form" novalidate hidden>
+    <label for="ca">CA <small>contract address</small></label>
+    <input id="ca" name="ca" autocomplete="off" spellcheck="false" maxlength="100" placeholder="0x…">
+
+    <label for="ticker">Ticker <small>censored wherever it shows until a CA is saved</small></label>
+    <input id="ticker" name="ticker" autocomplete="off" spellcheck="false" maxlength="11" placeholder="ATHN">
+
+    <label for="x">X <small>profile link</small></label>
+    <input id="x" name="x" type="url" autocomplete="off" spellcheck="false" placeholder="https://x.com/yourname">
+
+    <label for="github">GitHub <small>profile or repository link</small></label>
+    <input id="github" name="github" type="url" autocomplete="off" spellcheck="false" placeholder="https://github.com/yourname">
+
+
+    <div class="row">
+      <button class="btn" type="submit" id="save">Save</button>
+      <a class="btn ghost" href="/" target="_blank" rel="noopener">View landing page</a>
+      <span class="admin-msg" id="msg" role="status"></span>
+    </div>
+  </form>
+</main>
+<script src="/admin/admin.js"></script>
+</body>
+</html>
