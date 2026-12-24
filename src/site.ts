@@ -6,7 +6,7 @@ import { kvGet, kvSet } from "./store.ts";
 
 export type SiteLinks = { ca: string; ticker: string; x: string; github: string };
 const KEY = "site_links";
-const DEFAULT_TICKER = "AETHEN";
+const DEFAULT_TICKER = "AETH";
 const EMPTY: SiteLinks = { ca: "", ticker: DEFAULT_TICKER, x: "", github: "" };
 
 export function siteLinks(): SiteLinks {

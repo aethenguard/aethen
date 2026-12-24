@@ -27,7 +27,7 @@ optionally, anchored on-chain. Any receipt can be verified, and any decision rep
   curl -s https://rpc.mainnet.chain.robinhood.com -H 'content-type: application/json' \
     -d '{"jsonrpc":"2.0","id":1,"method":"eth_call","params":[{"to":"0x3d786c91b2a6317ec58536bca299d54e2d3c04ca","data":"0x3d7b3f0737a8eec1ce19687d132fe29051dca629d164e2c4958ba141d5f4133a33f0688f000000000000000000000000000000000000000000000000000000006b23cec0"},"latest"]}'
   ```
-- **Token:** not launched yet. The contract address will be posted on the site and on [X](https://x.com/aethenguard) at launch, never before.
+- **Token:** no official contract address is posted yet. When there is one, it will be on [aethen.xyz](https://aethen.xyz); a token whose address is not on the site is not the official one.
 
 > To rename: edit `src/brand.ts` (env vars, headers, mock model id,
 > db file and MCP server name all follow `slug`) and the text in `web/`.
