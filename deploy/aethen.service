@@ -1,0 +1,35 @@
+# systemd unit for running Aethen without Docker, behind Caddy or nginx on the same machine.
+#   sudo useradd --system --home /opt/aethen --shell /usr/sbin/nologin aethen
+#   sudo git clone <your repo> /opt/aethen && cd /opt/aethen && sudo -u aethen npm ci --omit=dev
+#   sudo install -m 600 -o aethen deploy/.env.production.example /etc/aethen.env   (then fill it in)
+#   sudo install -d -m 700 -o aethen /var/backups/aethen   (better: a mount on another disk)
+#   sudo cp deploy/aethen.service /etc/systemd/system/ && sudo systemctl enable --now aethen
+#   journalctl -u aethen -f
+[Unit]
+Description=Aethen: recorder and payment guard for AI agents
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=aethen
+WorkingDirectory=/opt/aethen
+EnvironmentFile=/etc/aethen.env
+Environment=HOST=127.0.0.1 PORT=5940 AETHEN_DATA=/var/lib/aethen AETHEN_BACKUP_DIR=/var/backups/aethen AETHEN_TRUST_PROXY=1
+ExecStart=/usr/bin/node src/server.ts
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=30
+StateDirectory=aethen
+# hardening
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/aethen /var/backups/aethen
+ProtectKernelTunables=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+
+[Install]
+WantedBy=multi-user.target

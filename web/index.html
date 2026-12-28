@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#020203">
+<title>Aethen Guard: the guard and black box for AI agents that pay</title>
+<meta name="description" content="Aethen Guard checks every payment your AI agent makes, holds the risky ones for your passkey, and seals a receipt of everything the agent saw and did.">
+<link rel="icon" href="app/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="app/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="app/app.css">
+</head>
+<body class="landing" id="top">
+<div class="scene sky" aria-hidden="true"><div class="stars"></div><div class="stars far"></div><div class="shoot"></div><div class="shoot s2"></div><div class="shoot s3"></div><div class="shoot s4"></div></div>
+<header class="l-nav">
+  <div class="in">
+    <a class="brand" href="./"><img src="app/logo.svg" alt=""><span>Aethen</span></a>
+    <nav class="links" aria-label="Sections">
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="app/engine">Engine</a>
+      <a href="app/policy">Policy</a>
+      <a href="#proof">Proof</a>
+    </nav>
+    <div class="nav-end">
+      <button class="nav-ca soon" id="navCa" type="button" title="Token contract address: soon"><b>Token CA</b><span id="navCaText">Soon</span></button>
+      <a class="nav-x soon" id="navX" target="_blank" rel="noopener noreferrer" aria-label="Aethen on X: soon" title="X: soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-6.4L6.4 22H3.3l7.3-8.3L2.9 2h6.4l4.4 5.8L18.9 2Zm-1.1 18.1h1.7L8.3 3.8H6.5l11.3 16.3Z"/></svg></a><a class="nav-x soon" id="navGh" target="_blank" rel="noopener noreferrer" aria-label="Aethen on GitHub: soon" title="GitHub: soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.29-1.69-1.29-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a10.9 10.9 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg></a>
+      <div class="wallet">
+        <button class="btn dark sm wallet-btn" id="walletBtn" type="button" aria-haspopup="true" aria-expanded="false"><span class="wdot" aria-hidden="true"></span><span id="walletText">Connect wallet</span></button>
+        <div class="wallet-menu" id="walletMenu" hidden>
+          <p id="walletInfo"></p>
+          <button type="button" id="walletCopy">Copy address</button>
+          <button type="button" id="walletOff">Disconnect</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="l-hero">
+    <div class="scene" aria-hidden="true"><div class="stars"></div><div class="stars far"></div><div class="shoot"></div><div class="shoot s2"></div><canvas class="constel" id="constellation"></canvas></div>
+    <div class="floaters" aria-hidden="true">
+      <div class="floater f1"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg></i><div>Northwind Logistics<small>$318.40 · paid</small></div><em class="up">routine</em></div>
+      <div class="floater f2"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="10" r="6"/><path d="M9 15.5L7.5 21l4.5-2.2 4.5 2.2-1.5-5.5"/></svg></i><div>Hourly seal<small>anchored on Robinhood Chain</small></div></div>
+      <div class="floater f3"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></i><div>Receipt chain<small>1,284 · intact</small></div></div>
+      <div class="floater f4"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l9 16H3z"/><path d="M12 10v4.5M12 17.4v.1"/></svg></i><div>Brightline Paper<small>$4,200.00 · held</small></div><em class="dn">critical</em></div>
+      <div class="floater f5"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.3 9a2.7 2.7 0 1 1 3.8 2.5c-.7.3-1.1 1-1.1 1.7v.5"/><path d="M12 17v.1"/></svg></i><div>Meridian Supply<small>new payee · first invoice</small></div><em class="mid">review</em></div>
+      <div class="floater f6"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 3.5V7M14 3.5V7M10 17v3.5M14 17v3.5M3.5 10H7M3.5 14H7M17 10h3.5M17 14h3.5"/></svg></i><div>Model call<small>1.2k tokens · recorded</small></div></div>
+      <div class="floater f7"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l8.5-8.5M16 7l2.5 2.5"/></svg></i><div>Passkey<small>signed by the owner</small></div><em class="up">approved</em></div>
+      <div class="floater f8"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></i><div>INV-0398<small>duplicate invoice</small></div><em class="dn">refused</em></div>
+    </div>
+
+    <a class="badge" href="app/engine" style="visibility:hidden" aria-hidden="true" tabindex="-1"><span class="new">New</span><span class="sep"></span><span class="txt">The guard and black box for AI agents that pay</span><span class="go">&rarr;</span></a>
+    <h1><span class="l1">Aethen Guard</span><span class="l2">Every agent payment, witnessed</span></h1>
+    <p class="lede">Your agent pays the invoices. Aethen checks each one before the money moves, holds anything unusual until you sign with your passkey, and keeps a sealed record of what the agent saw and did.</p>
+    <p class="row"><a class="btn glow" href="app/">Open dashboard <span class="arr">&rarr;</span></a><span class="ca-pill soon" id="caPill" title="Token contract address, posted at launch"><b>Token CA</b><code id="caText">Soon</code><button type="button" id="caCopy" hidden>Copy</button></span></p>
+
+  </section>
+
+  <section class="l-section preview" id="preview">
+    <h2><span class="l1">Here is what your agent</span><span class="l2">did with your money today</span></h2>
+    <p class="lede">One payment held for you, one paid without asking, and a record of everything in between.</p>
+    <div class="previews">
+        <div class="pv side left">
+          <div class="top"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l9 16H3z"/><path d="M12 10v4.5M12 17.4v.1"/></svg></span><div>Payment held<small>Brightline Paper Co.</small></div></div>
+          <div class="big">$4,200.00</div>
+          <div class="sub">Account changed since the last payment</div>
+          <div class="tags"><span class="tier critical">critical</span><span class="chip warn">waiting for passkey</span></div>
+          <div class="pv-rows">
+            <div><small>Paid to before</small><span class="mono">NL91 ABNA ···· 4471</span></div>
+            <div><small>Invoice asks for</small><span class="mono changed">NL02 RABO ···· 0938</span></div>
+          </div>
+          <div class="pv-actions"><span class="pv-btn">Approve with passkey</span><span class="pv-btn ghost">Reject</span></div>
+        </div>
+        <div class="pv main">
+          <div class="top"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span><div>Receipt chain<small>sealed every hour</small></div><span class="chip ok delta">intact</span></div>
+          <div class="big">1,284 receipts</div>
+          <div class="sub">Every model call, tool call and decision</div>
+          <svg viewBox="0 0 300 58" preserveAspectRatio="none"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb784" stop-opacity=".22"/><stop offset="1" stop-color="#ffb784" stop-opacity="0"/></linearGradient></defs><path d="M0 48 L25 44 L50 46 L75 36 L100 39 L125 30 L150 33 L175 24 L200 27 L225 16 L250 19 L275 10 L300 6 L300 58 L0 58Z" fill="url(#g)"/><path d="M0 48 L25 44 L50 46 L75 36 L100 39 L125 30 L150 33 L175 24 L200 27 L225 16 L250 19 L275 10 L300 6" fill="none" stroke="#f0c9a8" stroke-width="1.4"/></svg>
+          <div class="pair"><div><small>Held this week</small><b>3</b></div><div><small>Seals anchored on</small><b>Robinhood Chain</b></div></div>
+        </div>
+        <div class="pv side right">
+          <div class="top"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span><div>Paid<small>Northwind Logistics</small></div></div>
+          <div class="big">$318.40</div>
+          <div class="sub">Known vendor · same account · routine</div>
+          <div class="tags"><span class="tier routine">routine</span><span class="chip ok">receipt sealed</span></div>
+          <div class="pv-rows">
+            <div><small>Vendor since</small><span>March 2026 · 14 payments</span></div>
+            <div><small>Receipt</small><span class="mono">act_7q2c…e91a</span></div>
+          </div>
+          <p class="pv-foot">Paid without asking you. Under your $1,000 limit.</p>
+        </div>
+    </div>
+    <p class="pv-note">Illustration with sample figures. Open the dashboard to explore a demo workspace, or check the live anchors below.</p>
+  </section>
+
+  <section class="works">
+    <p class="works-line">Plugs into the agent you already run: <b>Claude</b> or <b>GPT</b>, over <b>MCP</b> or plain <b>HTTP</b>. Seals are anchored on <b>Robinhood Chain</b>.</p>
+  </section>
+
+  <section class="l-section split" id="features">
+    <div class="split-head">
+      <h2>It stops the payments you would have stopped.</h2>
+      <p class="lede">Aethen sits between your agent and your money. It decides whether a payment may go, and writes down why. Routine invoices are paid from a small hot wallet you fund and cap; anything bigger is paid from your own wallet, after you approve it.</p>
+    </div>
+    <div class="features">
+      <div class="feature">
+        <div class="txt">
+          <h3><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5.2c0 4.3-2.9 8.1-7 9.8-4.1-1.7-7-5.5-7-9.8V6z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg></i>Payment guard</h3>
+          <p>A changed bank account, a look-alike vendor name, an invoice paid twice, an amount far above normal: each one waits for an owner's passkey. The agent never holds that key.</p>
+        </div>
+        <div class="shot">
+          <div class="mini"><span>Account changed</span><span class="tier critical">hold</span></div>
+          <div class="mini"><span>Look-alike vendor name</span><span class="tier critical">hold</span></div>
+          <div class="mini"><span>New payee</span><span class="tier high">review</span></div>
+          <div class="mini"><span>Duplicate invoice</span><span class="chip bad">refused</span></div>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="txt">
+          <h3><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></i>Black box receipts</h3>
+          <p>Every model call, tool call and decision becomes a receipt in a hash chain, tied to the exact prompt and memory the agent was shown when it decided.</p>
+        </div>
+        <div class="shot">
+          <div class="mini"><span>model call</span><span class="mono">a41f…09c2</span></div>
+          <div class="mini"><span>tool: pay_invoice</span><span class="mono">7be0…d114</span></div>
+          <div class="mini"><span>approval · passkey</span><span class="mono">c93a…4e7f</span></div>
+          <div class="mini"><span>bank result</span><span class="mono">15d8…aa30</span></div>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="txt">
+          <h3><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="10" r="6"/><path d="M9 15.5L7.5 21l4.5-2.2 4.5 2.2-1.5-5.5"/></svg></i>Sealed every hour</h3>
+          <p>Every hour the new receipts are folded into one Merkle root, signed, and written to our <a href="https://robinhoodchain.blockscout.com/address/0x3d786c91b2a6317ec58536bca299d54e2d3c04ca" target="_blank" rel="noopener noreferrer">SealAnchor contract on Robinhood Chain</a>. The contract refuses a second root for the same hour, so nobody can quietly edit the history, including us.</p>
+        </div>
+        <div class="shot">
+          <div class="mini"><span>Latest root</span><span class="mono" id="proofRoot">0x484aa7…8922</span></div>
+          <div class="mini"><span>Last anchor</span><span class="mono" id="proofTx"><a href="https://robinhoodchain.blockscout.com/tx/0x9980d689e39c855e8361793616f222c368c4ebb59aa6d27f80dd5c5814315274" target="_blank" rel="noopener noreferrer">0x9980d6…5274</a></span></div>
+          <div class="mini"><span>Signed</span><span class="chip ok">ed25519</span></div>
+          <div class="mini"><span>Anchored on</span><span class="chip ok">Robinhood Chain</span></div>
+          <div class="mini"><span>Seals anchored</span><span class="mono" id="proofCount"><a href="https://robinhoodchain.blockscout.com/address/0x3d786c91b2a6317ec58536bca299d54e2d3c04ca" target="_blank" rel="noopener noreferrer">on chain</a></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="l-section how" id="how">
+    <h2>What happens when your agent wants to pay</h2>
+    <ol class="timeline">
+      <li><span class="t">01</span><h3>The agent asks</h3><p>It calls pay_invoice through Aethen, over MCP or a plain HTTP tool.</p></li>
+      <li><span class="t">02</span><h3>Aethen checks</h3><p>Your policy, the vendor's record and past payments decide how risky it is.</p></li>
+      <li><span class="t">03</span><h3>You decide</h3><p>Routine payments go through. Anything unusual waits for your passkey.</p></li>
+      <li><span class="t">04</span><h3>It is sealed</h3><p>The receipt joins the chain, and the next hourly seal signs it and writes its root on-chain. Change it later and the proof breaks.</p></li>
+    </ol>
+  </section>
+
+  <section class="l-section split proof" id="proof">
+    <div class="split-head">
+      <h2>Don't take our word for it. Check the receipt.</h2>
+      <p class="lede">Each payment leaves a receipt you can verify without trusting us: its hash, its place in the chain, the signed seal it went into, and the root on Robinhood Chain.</p>
+      <p class="row"><a class="btn ghost" href="app/receipt/act_mxw0te7250dfc5877b">Check this receipt yourself</a></p>
+      <p class="pv-note">Real output for a receipt in the public demo workspace, which is not anchored. Live seals go to <a href="https://robinhoodchain.blockscout.com/address/0x3d786c91b2a6317ec58536bca299d54e2d3c04ca" target="_blank" rel="noopener noreferrer">0x3d78…04ca</a> on Robinhood Chain: source <a href="https://repo.sourcify.dev/4663/0x3d786c91b2a6317ec58536bca299d54e2d3c04ca" target="_blank" rel="noopener noreferrer">verified on Sourcify</a>, and an <a href="https://github.com/aethenguard/aethen/actions/workflows/onchain-proof.yml" target="_blank" rel="noopener noreferrer">hourly public check on GitHub</a> reads every root back from the chain.</p>
+    </div>
+    <pre class="receipt" aria-label="Output of the receipt check"><code><span class="cmd">$ npm run cli -- verify act_mxw0te7250dfc5877b</span>
+<span class="ok">✓</span> content hash     Receipt content matches its hash.
+<span class="ok">✓</span> chain link       Points at the hash of the receipt before it.
+<span class="ok">✓</span> args commitment  Stored args open the committed hash.
+<span class="ok">✓</span> merkle proof     Included in the seal for period 2026-12-20T15:48:30.000Z.
+<span class="ok">✓</span> seal signature   Root is signed by the sealer key 0150af791c819b74….
+<span class="muted">–</span> on-chain anchor  Demo workspace, not anchored. Live seals: SealAnchor 0x3d78…04ca on Robinhood Chain.
+
+<span class="ok">VALID</span></code></pre>
+  </section>
+
+  <section class="l-cta l-film" id="film">
+    <!-- A looping film behind the call to action. Drop a clip at web/media/aethen.mp4 (and .webm) to use it;
+         until then a drawn scene (canvas) plays in its place. -->
+    <div class="film" aria-hidden="true">
+      <canvas class="film-scene" id="filmScene"></canvas>
+      <video class="film-video" id="filmVideo" muted loop playsinline preload="metadata" hidden></video>
+      <div class="film-shade"></div>
+    </div>
+    <div class="film-copy">
+      <h2>Give your agent a budget,<br>not a blank check.</h2>
+      <p class="row"><a class="btn glow" href="app/">Open dashboard <span class="arr">&rarr;</span></a><a class="btn ghost" href="app/engine">See the engine</a></p>
+    </div>
+    <button class="film-toggle" id="filmToggle" type="button" aria-label="Pause the film"><span class="i-pause"></span></button>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="cols">
+    <div class="about">
+      <a class="brand" href="./" style="text-decoration:none"><img src="app/logo.svg" alt=""><span>Aethen</span></a>
+      <p>Aethen Guard: the guard and black box for AI agents that pay. Protection before money moves, proof after.</p>
+      <div class="foot-social"><button class="nav-ca soon" id="footCa" type="button" title="Token contract address: soon"><b>Token CA</b><span id="footCaText">Soon</span></button><a class="nav-x soon" id="footX" target="_blank" rel="noopener noreferrer" aria-label="Aethen on X: soon" title="X: soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-6.4L6.4 22H3.3l7.3-8.3L2.9 2h6.4l4.4 5.8L18.9 2Zm-1.1 18.1h1.7L8.3 3.8H6.5l11.3 16.3Z"/></svg></a><a class="nav-x soon" id="footGh" target="_blank" rel="noopener noreferrer" aria-label="Aethen on GitHub: soon" title="GitHub: soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.29-1.69-1.29-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a10.9 10.9 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg></a></div>
+    </div>
+    <div>
+      <h4>Product</h4>
+      <ul>
+        <li><a href="app/">Dashboard</a></li>
+        <li><a href="app/approvals">Approvals</a></li>
+        <li><a href="app/">Receipts</a></li>
+        <li><a href="app/ledger">Payments</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Control</h4>
+      <ul>
+        <li><a href="app/policy">Policy</a></li>
+        <li><a href="app/vendors">Vendors</a></li>
+        <li><a href="app/passkey">Team &amp; passkeys</a></li>
+        <li><a href="app/seals">Seals &amp; proof</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Learn</h4>
+      <ul>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="app/engine">The engine</a></li>
+        <li><span>MCP · HTTP tools</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="bottom">
+    <span>&copy; 2026 Aethen. The guard and black box for AI agents that pay.</span>
+    <span>Seals anchored on Robinhood Chain (4663) · SealAnchor <a class="mono" href="https://robinhoodchain.blockscout.com/address/0x3d786c91b2a6317ec58536bca299d54e2d3c04ca" target="_blank" rel="noopener noreferrer">0x3d786c91b2a6317ec58536bca299d54e2d3c04ca</a> · <a href="api/proof">proof</a></span>
+    <a href="#top">Back to top &uarr;</a>
+  </div>
+</footer>
+<script src="app/wallet.js"></script>
+<script src="landing.js"></script>
+</body>
+</html>

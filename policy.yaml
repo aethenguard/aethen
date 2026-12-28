@@ -1,0 +1,20 @@
+# Aethen policy. Tiers, lowest to highest: routine, high, critical.
+# routine runs on its own. high and critical wait for the owner's passkey.
+
+# An amount of this many US dollars or more is high risk (>=, so exactly 1,000 counts).
+high_amount: 1000
+
+# A payee that has never been paid before.
+new_payee: high
+
+# The account differs from the one on the vendor record (or, with no record, the last account this payee was paid to).
+account_changed: critical
+
+# The memory that supplied the account came from a domain that is not on the vendor record.
+# "raise" moves the action up one tier.
+unknown_sender_domain: raise
+
+# A tool call that no recorded model call proposed (the agent bypassed the proxy, or the args were altered).
+unlinked_call: critical
+
+# Not configurable: an invoice already paid to a vendor is never paid again (the attempt is recorded and refused).

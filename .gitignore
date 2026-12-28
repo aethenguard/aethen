@@ -1,0 +1,19 @@
+node_modules/
+data/
+data-*/
+perubahan-claude/
+contracts/node_modules/
+contracts/cache/
+.DS_Store
+*.log
+.env
+.env.*
+!.env.example
+!deploy/.env.production.example
+# Only the SealAnchor ABI and bytecode are kept: deploying needs them from a fresh clone or a Docker build.
+contracts/artifacts/*
+!contracts/artifacts/contracts/
+contracts/artifacts/contracts/*
+!contracts/artifacts/contracts/SealAnchor.sol/
+contracts/artifacts/contracts/SealAnchor.sol/*
+!contracts/artifacts/contracts/SealAnchor.sol/SealAnchor.json

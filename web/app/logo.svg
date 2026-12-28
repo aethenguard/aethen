@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="50 25 270 230" role="img" aria-label="Aethen">
+  <!-- The Aethen "A": a tall stroke, a short stroke and a small step between them, with rounded corners.
+       Silver like the headline; the small step carries the moon's orange. -->
+  <defs>
+    <linearGradient id="silver" x1="0" x2="0" gradientUnits="userSpaceOnUse" y1="40" y2="240">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".6" stop-color="#e6e9f0"/>
+      <stop offset="1" stop-color="#b9bec9"/>
+    </linearGradient>
+    <linearGradient id="ember" x1="0" x2="0" gradientUnits="userSpaceOnUse" y1="165" y2="240">
+      <stop offset="0" stop-color="#ffc48e"/>
+      <stop offset="1" stop-color="#ff8f45"/>
+    </linearGradient>
+  </defs>
+  <g stroke-linejoin="round" stroke-width="12">
+    <path d="M150 45 L183 45 L298 232 L232 232 Z" fill="url(#silver)" stroke="url(#silver)"/>
+    <path d="M70 232 L110 232 L158 112 L122 126 Z" fill="url(#silver)" stroke="url(#silver)"/>
+    <path d="M157 173 L184 168 L214 232 L184 232 Z" fill="url(#ember)" stroke="url(#ember)"/>
+  </g>
+</svg>

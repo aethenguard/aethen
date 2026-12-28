@@ -1,0 +1,234 @@
+{
+  "_format": "hh-sol-artifact-1",
+  "contractName": "SealAnchor",
+  "sourceName": "contracts/SealAnchor.sol",
+  "abi": [
+    {
+      "inputs": [],
+      "name": "AlreadyAnchored",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "NotOwner",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "NotSealer",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "WorkspaceTaken",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "ZeroValue",
+      "type": "error"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "bytes32",
+          "name": "workspaceId",
+          "type": "bytes32"
+        },
+        {
+          "indexed": true,
+          "internalType": "uint64",
+          "name": "hourStart",
+          "type": "uint64"
+        },
+        {
+          "indexed": false,
+          "internalType": "bytes32",
+          "name": "root",
+          "type": "bytes32"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint32",
+          "name": "count",
+          "type": "uint32"
+        }
+      ],
+      "name": "RootAnchored",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "bytes32",
+          "name": "workspaceId",
+          "type": "bytes32"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "oldSealer",
+          "type": "address"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "newSealer",
+          "type": "address"
+        }
+      ],
+      "name": "SealerRotated",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "bytes32",
+          "name": "workspaceId",
+          "type": "bytes32"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "owner",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "address",
+          "name": "sealer",
+          "type": "address"
+        }
+      ],
+      "name": "WorkspaceRegistered",
+      "type": "event"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "workspaceId",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "uint64",
+          "name": "hourStart",
+          "type": "uint64"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "merkleRoot",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "uint32",
+          "name": "entryCount",
+          "type": "uint32"
+        }
+      ],
+      "name": "anchorRoot",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "workspaceId",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "uint64",
+          "name": "hourStart",
+          "type": "uint64"
+        }
+      ],
+      "name": "getRoot",
+      "outputs": [
+        {
+          "internalType": "bytes32",
+          "name": "root",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "uint32",
+          "name": "count",
+          "type": "uint32"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "workspaceId",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "address",
+          "name": "sealer",
+          "type": "address"
+        }
+      ],
+      "name": "registerWorkspace",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "workspaceId",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "address",
+          "name": "newSealer",
+          "type": "address"
+        }
+      ],
+      "name": "rotateSealer",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "",
+          "type": "bytes32"
+        }
+      ],
+      "name": "workspaces",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "owner",
+          "type": "address"
+        },
+        {
+          "internalType": "address",
+          "name": "sealer",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    }
+  ],
+  "bytecode": "0x608060405234801561001057600080fd5b50610543806100206000396000f3fe608060405234801561001057600080fd5b50600436106100575760003560e01c80630acf878a1461005c578063295ef7e7146100b55780632e68b794146100ca5780633d7b3f07146100dd5780637e4738f41461013b575b600080fd5b61009061006a36600461041e565b600060208190529081526040902080546001909101546001600160a01b03918216911682565b604080516001600160a01b039384168152929091166020830152015b60405180910390f35b6100c86100c3366004610437565b61014e565b005b6100c86100d8366004610437565b610205565b6101216100eb366004610490565b600082815260016020818152604080842067ffffffffffffffff86168552909152909120805491015463ffffffff169250929050565b6040805192835263ffffffff9091166020830152016100ac565b6100c86101493660046104bc565b6102f0565b600082815260208190526040902080546001600160a01b03163314610186576040516330cd747160e01b815260040160405180910390fd5b6001600160a01b0382166101ad57604051637c946ed760e01b815260040160405180910390fd5b6001810180546001600160a01b038481166001600160a01b03198316811790935560405191169190829086907f356277482b9437b3c2ecb8bded92b7950db446c90ba96ad569023b263a605abc90600090a450505050565b6001600160a01b03811661022c57604051637c946ed760e01b815260040160405180910390fd5b6000828152602081905260409020546001600160a01b03161561026257604051632d4d18b760e11b815260040160405180910390fd5b604080518082018252338082526001600160a01b0384811660208085018281526000898152808352879020955186549085166001600160a01b03199182161787559051600190960180549690941695169490941790915592519283529184917f95a0addcccfc1ed235dd4c1b9d365d4e939470cfed70cdff9ce5696a73bb16a0910160405180910390a35050565b6000848152602081905260409020600101546001600160a01b03168015806103215750336001600160a01b03821614155b1561033f576040516312107c0b60e01b815260040160405180910390fd5b821580610350575063ffffffff8216155b1561036e57604051637c946ed760e01b815260040160405180910390fd5b600085815260016020908152604080832067ffffffffffffffff8816845290915290208054156103b15760405163a0094ce360e01b815260040160405180910390fd5b83815560018101805463ffffffff191663ffffffff851690811790915560408051868152602081019290925267ffffffffffffffff87169188917f01096d03827b73ec516082dea5401ee2c1422ac89247abfdf907920315b056f1910160405180910390a3505050505050565b60006020828403121561043057600080fd5b5035919050565b6000806040838503121561044a57600080fd5b8235915060208301356001600160a01b038116811461046857600080fd5b809150509250929050565b803567ffffffffffffffff8116811461048b57600080fd5b919050565b600080604083850312156104a357600080fd5b823591506104b360208401610473565b90509250929050565b600080600080608085870312156104d257600080fd5b843593506104e260208601610473565b925060408501359150606085013563ffffffff8116811461050257600080fd5b93969295509093505056fea2646970667358221220a719e385faf37c096938e7735520b3cbf22fc6b0ce51cfdd3529e015aa66d06a64736f6c63430008180033",
+  "deployedBytecode": "0x608060405234801561001057600080fd5b50600436106100575760003560e01c80630acf878a1461005c578063295ef7e7146100b55780632e68b794146100ca5780633d7b3f07146100dd5780637e4738f41461013b575b600080fd5b61009061006a36600461041e565b600060208190529081526040902080546001909101546001600160a01b03918216911682565b604080516001600160a01b039384168152929091166020830152015b60405180910390f35b6100c86100c3366004610437565b61014e565b005b6100c86100d8366004610437565b610205565b6101216100eb366004610490565b600082815260016020818152604080842067ffffffffffffffff86168552909152909120805491015463ffffffff169250929050565b6040805192835263ffffffff9091166020830152016100ac565b6100c86101493660046104bc565b6102f0565b600082815260208190526040902080546001600160a01b03163314610186576040516330cd747160e01b815260040160405180910390fd5b6001600160a01b0382166101ad57604051637c946ed760e01b815260040160405180910390fd5b6001810180546001600160a01b038481166001600160a01b03198316811790935560405191169190829086907f356277482b9437b3c2ecb8bded92b7950db446c90ba96ad569023b263a605abc90600090a450505050565b6001600160a01b03811661022c57604051637c946ed760e01b815260040160405180910390fd5b6000828152602081905260409020546001600160a01b03161561026257604051632d4d18b760e11b815260040160405180910390fd5b604080518082018252338082526001600160a01b0384811660208085018281526000898152808352879020955186549085166001600160a01b03199182161787559051600190960180549690941695169490941790915592519283529184917f95a0addcccfc1ed235dd4c1b9d365d4e939470cfed70cdff9ce5696a73bb16a0910160405180910390a35050565b6000848152602081905260409020600101546001600160a01b03168015806103215750336001600160a01b03821614155b1561033f576040516312107c0b60e01b815260040160405180910390fd5b821580610350575063ffffffff8216155b1561036e57604051637c946ed760e01b815260040160405180910390fd5b600085815260016020908152604080832067ffffffffffffffff8816845290915290208054156103b15760405163a0094ce360e01b815260040160405180910390fd5b83815560018101805463ffffffff191663ffffffff851690811790915560408051868152602081019290925267ffffffffffffffff87169188917f01096d03827b73ec516082dea5401ee2c1422ac89247abfdf907920315b056f1910160405180910390a3505050505050565b60006020828403121561043057600080fd5b5035919050565b6000806040838503121561044a57600080fd5b8235915060208301356001600160a01b038116811461046857600080fd5b809150509250929050565b803567ffffffffffffffff8116811461048b57600080fd5b919050565b600080604083850312156104a357600080fd5b823591506104b360208401610473565b90509250929050565b600080600080608085870312156104d257600080fd5b843593506104e260208601610473565b925060408501359150606085013563ffffffff8116811461050257600080fd5b93969295509093505056fea2646970667358221220a719e385faf37c096938e7735520b3cbf22fc6b0ce51cfdd3529e015aa66d06a64736f6c63430008180033",
+  "linkReferences": {},
+  "deployedLinkReferences": {}
+}
